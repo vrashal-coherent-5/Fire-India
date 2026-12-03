@@ -1166,6 +1166,14 @@ const P = {
 const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = svg(el.dataset.icon));
 
+// Ecosystems that describe their own value chain rather than the whole vault.
+// The rest keep the wording the page ships with.
+const BLURB = {
+  fire: 'One gateway to 100+ interactive market reports \u2014 customer landscapes, distributor networks, competitive quadrants and survey insights across the information security, physical security, fire and life safety, detection and protection technology value chains.',
+  drone: 'One gateway to 100+ interactive market reports \u2014 customer landscapes, distributor networks, competitive quadrants and survey insights across the drone types, drone components, drone technology, surveying and monitoring services, drone security and testing value chains.',
+};
+const VAULT_BLURB = document.getElementById('heroBlurb').textContent;
+
 const META = {
   fire:{title:'Security and Safety Industry Analysis',sub:'31 markets spanning fire detection, suppression and protection, emergency response, and physical and cyber security.'},
   drone:{title:'Drone Ecosystem Industry Analysis',sub:'34 markets spanning platforms, components, software, services, geospatial analytics and counter-UAS.'},
@@ -1265,6 +1273,7 @@ function setTab(t){
   document.getElementById('sDist').textContent = '30,000+';
   document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
   document.getElementById('secTitle').textContent = META[t].title;
+  document.getElementById('heroBlurb').textContent = BLURB[t] || VAULT_BLURB;
   const ht = document.getElementById('heroTitle');
   ht.textContent = META[t].title;
   ht.classList.toggle('long', META[t].title.length > 120);
