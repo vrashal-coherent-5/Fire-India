@@ -232,8 +232,8 @@
   <div class="hero-inner">
     <div>
       <span class="eyebrow">Ecosystem Intelligence Hub</span>
-      <h1 id="heroTitle">Fire Ecosystem Industry Analysis</h1>
-      <p id="heroBlurb">One gateway to 630 interactive market reports &mdash; customer landscapes, distributor networks, competitive quadrants and survey insights across the fire safety, drone, adhesives &amp; bonding and processed food and pharmaceutical value chains.</p>
+      <h1 id="heroTitle">Security and Safety Industry Analysis</h1>
+      <p id="heroBlurb">One gateway to 636 interactive market reports &mdash; customer landscapes, distributor networks, competitive quadrants and survey insights across the fire safety, drone, adhesives &amp; bonding and processed food and pharmaceutical value chains.</p>
     </div>
     <div class="stats">
       <div class="stat"><b id="sDash">25</b><span>Interactive reports</span></div>
@@ -256,8 +256,8 @@
     <div class="tabs" role="tablist">
       <button class="tab fire" role="tab" data-tab="fire" aria-selected="true">
         <span class="ti" data-icon="flame"></span>
-        <span><h3>Fire Ecosystem Industry Analysis</h3><small>Detection, suppression, protection &amp; response</small></span>
-        <span class="count" id="cFire">25</span>
+        <span><h3>Security and Safety Industry Analysis</h3><small>Fire, security, surveillance &amp; emergency response</small></span>
+        <span class="count" id="cFire">31</span>
       </button>
       <button class="tab drone" role="tab" data-tab="drone" aria-selected="false">
         <span class="ti" data-icon="drone"></span>
@@ -284,7 +284,7 @@
 
   <div class="toolbar">
     <div>
-      <h2 id="secTitle">Fire Ecosystem Industry Analysis</h2>
+      <h2 id="secTitle">Security and Safety Industry Analysis</h2>
       <p id="secSub">Select a market to open its interactive report.</p>
     </div>
     <label class="search">
@@ -450,6 +450,12 @@
 // [name, slug, icon, customers, distributors]
 const DATA = {
   fire: [
+    ['Cybersecurity','cybersecurity-market--e2a99a3adac424f51fb451cb','lock'],
+    ['Video Surveillance','video-surveillance-market--cdb24908006e191707534c7f','camera'],
+    ['Biometrics','biometrics-market--bd7262e62190633902e02c38','scan'],
+    ['Access Control','access-control-market--2544055fbd528df35d4fd537','door'],
+    ['RFID Systems','rfid-systems-market--7ed02b9c3154b9985d176d4b','wifi'],
+    ['Perimeter Security','perimeter-security-market--f4accecdba832ef9e94d6f6f','shield'],
     ['Battery Fire Safety','battery-fire-safety-industry-analysis--5c5554e08fd56ca5e0f53fcb','battery',151,406],
     ['Critical Infrastructure Fire Safety','critical-infrastructure-fire-safety-industry-analysis--4363fea5254c96601438c964','building',158,302],
     ['Disaster Response','disaster-response-industry-analysis--7401cc97dcaac538fceabbd8','alert',189,265],
@@ -1161,7 +1167,7 @@ const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = svg(el.dataset.icon));
 
 const META = {
-  fire:{title:'Fire Ecosystem Industry Analysis',sub:'25 markets spanning detection, suppression, protection, training and emergency response.'},
+  fire:{title:'Security and Safety Industry Analysis',sub:'31 markets spanning fire detection, suppression and protection, emergency response, and physical and cyber security.'},
   drone:{title:'Drone Ecosystem Industry Analysis',sub:'34 markets spanning platforms, components, software, services, geospatial analytics and counter-UAS.'},
   adhesive:{title:'Advanced Materials, Adhesives, Bonding, Thermal Management, and Industrial Solutions, & Ecosystem',sub:'120 markets spanning bonding chemistries, tapes and films, polymer foams, sealants, surface preparation and application equipment.'},
   profoods:{title:'Food & Beverage Industry Analysis',sub:'75 markets spanning processed foods, food ingredients and food manufacturing technology.'},
@@ -1338,7 +1344,7 @@ if (ECOS.includes(eco)) {
 } else {
   document.body.classList.add('chooser');
   document.getElementById('heroTitle').textContent = "Coherent's Insight Vault";
-  document.getElementById('heroBlurb').textContent = document.getElementById('heroBlurb').textContent.replace('630 interactive', '700+ interactive');
+  document.getElementById('heroBlurb').textContent = document.getElementById('heroBlurb').textContent.replace('636 interactive', '700+ interactive');
   document.getElementById('sDash').textContent = '700+';
   document.getElementById('sEco').textContent = '5';
   document.getElementById('sCust').textContent = '60,000+';
