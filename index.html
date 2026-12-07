@@ -118,6 +118,22 @@
   .search input{width:100%;padding:13px 16px 13px 42px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:14px;background:#fff;outline:none;transition:.2s}
   .search input:focus{border-color:var(--accent-1);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-1) 18%,transparent)}
 
+  /* ---------- Search across every ecosystem (landing page only) ---------- */
+  .allsearch{display:none}
+  body.chooser .allsearch{display:block;margin:44px 0 0}
+  body.chooser .allsearch .grid{display:grid}
+  .as-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px;flex-wrap:wrap}
+  .as-head h2{font-size:26px;font-weight:800;letter-spacing:-.01em}
+  .as-head p{color:var(--muted);font-size:14px;margin-top:6px}
+  .as-note{color:var(--muted);font-size:14px;margin-top:4px}
+  /* Each result keeps its own ecosystem's colour. */
+  .tile.e-fire{--accent-1:var(--fire-1);--accent-2:var(--fire-2);--accent-soft:var(--fire-soft)}
+  .tile.e-drone{--accent-1:var(--drone-1);--accent-2:var(--drone-2);--accent-soft:var(--drone-soft)}
+  .tile.e-adhesive{--accent-1:var(--adhesive-1);--accent-2:var(--adhesive-2);--accent-soft:var(--adhesive-soft)}
+  .tile.e-profoods{--accent-1:var(--profoods-1);--accent-2:var(--profoods-2);--accent-soft:var(--profoods-soft)}
+  .tile.e-healthcare-pharma{--accent-1:var(--healthcare-1);--accent-2:var(--healthcare-2);--accent-soft:var(--healthcare-soft)}
+  .eco-tag{display:inline-block;padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+
   /* ---------- Tiles ---------- */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
   @media (min-width:1280px){ .grid{grid-template-columns:repeat(5,1fr)} }
@@ -281,6 +297,21 @@
       </button>
     </div>
   </div>
+
+  <section class="allsearch" id="allsearch">
+    <div class="as-head">
+      <div>
+        <h2>Search every report</h2>
+        <p>One search across all five ecosystems. Opening a report asks you to sign in.</p>
+      </div>
+      <label class="search">
+        <span data-icon="search"></span>
+        <input id="qAll" type="search" placeholder="Search 700+ markets..." autocomplete="off">
+      </label>
+    </div>
+    <div class="grid" id="gridAll"></div>
+    <p class="as-note" id="asNote">Type at least two letters to search &mdash; try &ldquo;adhesive&rdquo;, &ldquo;drone&rdquo; or &ldquo;API&rdquo;.</p>
+  </section>
 
   <div class="toolbar">
     <div>
@@ -1337,6 +1368,45 @@ vdVideo.parentElement.addEventListener('mousemove', () => {
   clearTimeout(vdSnd._t);
   vdSnd._t = setTimeout(() => vdSnd.classList.add('off'), 1800);
 });
+
+// ---------- Search across every ecosystem, on the landing page ----------
+// Short names for the result tags; the full ecosystem titles are too long to
+// sit on a card.
+const ECO_TAG = {
+  fire: 'Security & Safety',
+  drone: 'Drone',
+  adhesive: 'Adhesives & Materials',
+  profoods: 'Food & Beverage',
+  'healthcare-pharma': 'Healthcare & Pharma',
+};
+const ALL = ECOS.flatMap(e => DATA[e].map(([name, slug, icon]) => ({ name, slug, icon, eco: e, hay: name.toLowerCase() })));
+const MAX_HITS = 60;
+function renderAll(){
+  const term = document.getElementById('qAll').value.trim().toLowerCase();
+  const gridAll = document.getElementById('gridAll'), note = document.getElementById('asNote');
+  if (term.length < 2) {
+    gridAll.innerHTML = '';
+    note.textContent = 'Type at least two letters to search \u2014 try \u201cadhesive\u201d, \u201cdrone\u201d or \u201cAPI\u201d.';
+    return;
+  }
+  // Markets whose name starts with the term are the likelier target, so they
+  // lead; everything else keeps its ecosystem order behind them.
+  const hits = ALL.filter(it => it.hay.includes(term))
+    .sort((a, b) => (b.hay.startsWith(term) - a.hay.startsWith(term)));
+  gridAll.innerHTML = hits.slice(0, MAX_HITS).map((it, k) => `
+    <a class="tile e-${it.eco}" href="/${it.eco}/${it.slug}" target="_blank" rel="noopener" style="animation-delay:${k * 25}ms" title="Open ${it.name} Industry Analysis">
+      <div class="tile-top"><span class="ico">${svg(it.icon)}</span></div>
+      <h4>${it.name}</h4>
+      <div class="sub"><span class="eco-tag">${ECO_TAG[it.eco]}</span></div>
+      <div class="cta"><span>Open report</span>${svg('arrow')}</div>
+    </a>`).join('');
+  note.textContent = !hits.length
+    ? 'No markets match that search.'
+    : hits.length > MAX_HITS
+      ? `Showing the first ${MAX_HITS} of ${hits.length} matching markets \u2014 keep typing to narrow it down.`
+      : `${hits.length} matching market${hits.length === 1 ? '' : 's'}.`;
+}
+document.getElementById('qAll').addEventListener('input', renderAll);
 
 // Each ecosystem lives at its own path (/fire, /drone) and has its own login.
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { location.href = '/' + b.dataset.tab; }));
