@@ -120,9 +120,13 @@
 
   /* ---------- Search across every ecosystem (landing page only) ---------- */
   .allsearch{display:none}
-  body.chooser .allsearch{display:block;margin:44px 0 0}
+  /* It sits in the 64px where main overlaps the hero, so it needs the panel
+     treatment to stay readable over the dark band. */
+  body.chooser .allsearch{display:block;margin:0 0 22px;padding:26px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px -20px rgba(15,31,51,.25)}
   body.chooser .allsearch .grid{display:grid}
-  .as-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px;flex-wrap:wrap}
+  .as-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .as-head+.grid:not(:empty){margin-top:24px}
+  .as-note{margin-top:14px}
   .as-head h2{font-size:26px;font-weight:800;letter-spacing:-.01em}
   .as-head p{color:var(--muted);font-size:14px;margin-top:6px}
   .as-note{color:var(--muted);font-size:14px;margin-top:4px}
@@ -268,6 +272,21 @@
 </section>
 
 <main>
+  <section class="allsearch" id="allsearch">
+    <div class="as-head">
+      <div>
+        <h2>Search every report</h2>
+        <p>One search across all five ecosystems. Opening a report asks you to sign in.</p>
+      </div>
+      <label class="search">
+        <span data-icon="search"></span>
+        <input id="qAll" type="search" placeholder="Search 700+ markets..." autocomplete="off">
+      </label>
+    </div>
+    <div class="grid" id="gridAll"></div>
+    <p class="as-note" id="asNote">Type at least two letters to search &mdash; try &ldquo;adhesive&rdquo;, &ldquo;drone&rdquo; or &ldquo;API&rdquo;.</p>
+  </section>
+
   <div class="panel">
     <div class="tabs" role="tablist">
       <button class="tab fire" role="tab" data-tab="fire" aria-selected="true">
@@ -297,21 +316,6 @@
       </button>
     </div>
   </div>
-
-  <section class="allsearch" id="allsearch">
-    <div class="as-head">
-      <div>
-        <h2>Search every report</h2>
-        <p>One search across all five ecosystems. Opening a report asks you to sign in.</p>
-      </div>
-      <label class="search">
-        <span data-icon="search"></span>
-        <input id="qAll" type="search" placeholder="Search 700+ markets..." autocomplete="off">
-      </label>
-    </div>
-    <div class="grid" id="gridAll"></div>
-    <p class="as-note" id="asNote">Type at least two letters to search &mdash; try &ldquo;adhesive&rdquo;, &ldquo;drone&rdquo; or &ldquo;API&rdquo;.</p>
-  </section>
 
   <div class="toolbar">
     <div>
