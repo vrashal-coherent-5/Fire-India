@@ -58,10 +58,11 @@
   .hero ul li b{display:block;margin-bottom:3px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#fff;font-weight:700}
   @media (max-width:1040px){ .hero ul{grid-template-columns:repeat(2,1fr)} }
   @media (max-width:640px){ .hero ul{grid-template-columns:1fr} }
-  /* The five modules are listed on the adhesives page only; every other page
-     keeps the one-line blurb. */
-  #heroList{display:none}
-  body.adhesive #heroList,body.healthcare-pharma #heroList{display:grid}
+  /* Every ecosystem page lists the five modules. Adhesives and pharma show the
+     list in place of the one-line blurb, the rest keep both. The landing page
+     has its own copy and shows neither. */
+  #heroList{display:grid}
+  body.chooser #heroList{display:none}
   body.adhesive #heroBlurb,body.healthcare-pharma #heroBlurb{display:none}
   .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
   .stat{padding:22px;border-radius:var(--radius);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px)}
@@ -261,13 +262,7 @@
       <div class="stat"><b id="sCust">20,000+</b><span>Customer profiles mapped</span></div>
       <div class="stat"><b id="sDist">30,000+</b><span>Distributors profiled</span></div>
     </div>
-    <ul id="heroList">
-      <li><b>Demand Analysis</b>Demand/consumption in terms of value and volume for a product offering broken down by type, material/chemistry, technology, application, end use, and countries</li>
-      <li><b>Distribution Intelligence</b>A global database of more than 400+ distributors for a given product offering.</li>
-      <li><b>Customer Intelligence</b>A complete database of more than 250+ customers sourcing a particular product worldwide, along with additional procurement intelligence across type, use case, grade, along with contact details of key stakeholder</li>
-      <li><b>Voice of B2B Customers</b>A survey of B2B buyers on their procurement and qualifying criteria, product feedback, unmet needs, and anticipated future demand, and planned investments</li>
-      <li><b>Supplier Intelligence</b>A positioning matrix of every products manufacturer across four quadrants based on products or technologies&rsquo; credibility and business credibility, along with detailed competitive intelligence around each player.</li>
-    </ul>
+    <ul id="heroList"></ul>
   </div>
 </section>
 
@@ -1209,6 +1204,58 @@ const BLURB = {
 };
 const VAULT_BLURB = document.getElementById('heroBlurb').textContent;
 
+// The five modules every report carries, worded for each ecosystem. The
+// headings never change; only the subject of each sentence does.
+const MOD_HEADS = ['Demand Analysis', 'Distribution Intelligence', 'Customer Intelligence', 'Voice of B2B Customers', 'Supplier Intelligence'];
+const MODULES = {
+  fire: [
+    'Demand/consumption in terms of value and volume for a security or safety product offering broken down by type, technology, application, end use, and countries',
+    'A global database of more than 400+ distributors, systems integrators and channel partners for a given security or safety product offering.',
+    'A complete database of more than 250+ customers sourcing a particular security or safety product worldwide, along with additional procurement intelligence across type, use case, grade, along with contact details of key stakeholder',
+    'A survey of B2B buyers \u2014 security, facility and safety decision makers \u2014 on their procurement and qualifying criteria, product feedback, unmet needs, and anticipated future demand, and planned investments',
+    'A positioning matrix of every security and safety manufacturer and solution provider across four quadrants based on products or technologies\u2019 credibility and business credibility, along with detailed competitive intelligence around each player.',
+  ],
+  drone: [
+    'Demand/consumption in terms of value and volume for a drone platform, component or service offering broken down by type, platform class, technology, application, end use, and countries',
+    'A global database of more than 400+ distributors, resellers and service partners for a given drone product offering.',
+    'A complete database of more than 250+ customers sourcing a particular drone product or service worldwide, along with additional procurement intelligence across type, use case, grade, along with contact details of key stakeholder',
+    'A survey of B2B buyers \u2014 fleet, operations and procurement leads \u2014 on their procurement and qualifying criteria, product feedback, unmet needs, and anticipated future demand, and planned investments',
+    'A positioning matrix of every drone manufacturer and technology provider across four quadrants based on products or technologies\u2019 credibility and business credibility, along with detailed competitive intelligence around each player.',
+  ],
+  adhesive: [
+    'Demand/consumption in terms of value and volume for a product offering broken down by type, material/chemistry, technology, application, end use, and countries',
+    'A global database of more than 400+ distributors for a given product offering.',
+    'A complete database of more than 250+ customers sourcing a particular product worldwide, along with additional procurement intelligence across type, use case, grade, along with contact details of key stakeholder',
+    'A survey of B2B buyers on their procurement and qualifying criteria, product feedback, unmet needs, and anticipated future demand, and planned investments',
+    'A positioning matrix of every products manufacturer across four quadrants based on products or technologies\u2019 credibility and business credibility, along with detailed competitive intelligence around each player.',
+  ],
+  profoods: [
+    'Demand/consumption in terms of value and volume for a food, ingredient or processing technology offering broken down by type, formulation, technology, application, end use, and countries',
+    'A global database of more than 400+ distributors, brokers and channel partners for a given food or beverage product offering.',
+    'A complete database of more than 250+ customers \u2014 processors, brands and co-manufacturers \u2014 sourcing a particular product worldwide, along with additional procurement intelligence across type, use case, grade, along with contact details of key stakeholder',
+    'A survey of B2B buyers \u2014 procurement, R&D and operations leads at food and beverage manufacturers \u2014 on their procurement and qualifying criteria, product feedback, unmet needs, and anticipated future demand, and planned investments',
+    'A positioning matrix of every ingredient and equipment supplier across four quadrants based on products or technologies\u2019 credibility and business credibility, along with detailed competitive intelligence around each player.',
+  ],
+  'healthcare-pharma': [
+    'Demand/consumption in terms of value and volume for an API, formulation, machinery or packaging offering broken down by type, chemistry, technology, application, end use, and countries',
+    'A global database of more than 400+ distributors and channel partners for a given pharmaceutical product offering.',
+    'A complete database of more than 250+ customers \u2014 pharmaceutical manufacturers, CDMOs and formulators \u2014 sourcing a particular product worldwide, along with additional procurement intelligence across type, use case, grade, along with contact details of key stakeholder',
+    'A survey of B2B buyers \u2014 procurement, quality and manufacturing leads \u2014 on their procurement and qualifying criteria, product feedback, unmet needs, and anticipated future demand, and planned investments',
+    'A positioning matrix of every pharmaceutical products manufacturer and technology provider across four quadrants based on products or technologies\u2019 credibility and business credibility, along with detailed competitive intelligence around each player.',
+  ],
+};
+function setModules(t){
+  const rows = MODULES[t];
+  const ul = document.getElementById('heroList');
+  if (!rows) { ul.innerHTML = ''; return; }
+  ul.innerHTML = rows.map((text, k) => {
+    const li = document.createElement('li');
+    li.appendChild(Object.assign(document.createElement('b'), { textContent: MOD_HEADS[k] }));
+    li.appendChild(document.createTextNode(text));
+    return li.outerHTML;
+  }).join('');
+}
+
 const META = {
   fire:{title:'Security and Safety Industry Analysis',sub:'31 markets spanning fire detection, suppression and protection, emergency response, and physical and cyber security.'},
   drone:{title:'Drone Ecosystem Industry Analysis',sub:'34 markets spanning platforms, components, software, services, geospatial analytics and counter-UAS.'},
@@ -1309,6 +1356,7 @@ function setTab(t){
   document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
   document.getElementById('secTitle').textContent = META[t].title;
   document.getElementById('heroBlurb').textContent = BLURB[t] || VAULT_BLURB;
+  setModules(t);
   const ht = document.getElementById('heroTitle');
   ht.textContent = META[t].title;
   ht.classList.toggle('long', META[t].title.length > 120);
