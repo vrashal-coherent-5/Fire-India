@@ -97,7 +97,7 @@
 
   /* ---------- Product demo ---------- */
   .vdemo{display:none;flex-direction:column;align-items:center;text-align:center;gap:14px;margin:0 0 24px;padding:22px;border:1px solid var(--line);border-top:3px solid var(--accent-1);border-radius:16px;background:#fff}
-  body.adhesive .vdemo,body.healthcare-pharma .vdemo{display:flex}
+  .vdemo.on{display:flex}
   .vd-txt{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;max-width:620px}
   .vd-txt b{font-size:17px;color:var(--ink)}
   .vd-txt span{font-size:13.5px;line-height:1.55;color:var(--muted)}
@@ -1475,6 +1475,10 @@ function setTab(t){
 // frames), so each is fetched only on its own page and dropped again on the way
 // out, which stops its timers with it. Both run 16:9, matching .vd-player.
 const DEMO = {
+  fire: {
+    mp4: '/security-demo.mp4',
+    sub: 'A guided tour of the security and safety ecosystem with voiceover \u2014 click the video for sound.',
+  },
   adhesive: {
     mp4: '/adhesive-demo.mp4',
     sub: 'A guided tour of the vault with voiceover \u2014 click the video for sound.',
@@ -1494,6 +1498,7 @@ const SND = {
 let vdFor = null;
 function setVideo(t){
   const d = DEMO[t];
+  document.querySelector('.vdemo').classList.toggle('on', !!d);
   if (vdFor !== t) {
     // Dropping the source stops the download and the playback with it.
     vdFrame.removeAttribute('src'); vdFrame.hidden = true;
