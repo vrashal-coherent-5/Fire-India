@@ -21,6 +21,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/automation",
+      "destination": "/index.html"
+    },
+    {
       "source": "/fire/:slug",
       "destination": "https://mainbuilder.vercel.app/shared/:slug"
     },
@@ -38,6 +42,10 @@
     },
     {
       "source": "/healthcare-pharma/:slug",
+      "destination": "https://mainbuilder.vercel.app/shared/:slug"
+    },
+    {
+      "source": "/automation/:slug",
       "destination": "https://mainbuilder.vercel.app/shared/:slug"
     },
     {

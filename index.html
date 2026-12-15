@@ -17,6 +17,7 @@
     --adhesive-1:#e2a32c; --adhesive-2:#bf6a1e; --adhesive-soft:#fdf4e4;
     --profoods-1:#6fb82e; --profoods-2:#3d7d1f; --profoods-soft:#f0f8e6;
     --healthcare-1:#5b6ef5; --healthcare-2:#343f9e; --healthcare-soft:#eef0ff;
+    --automation-1:#e05a6f; --automation-2:#a81d3a; --automation-soft:#fdeef1;
     --accent-1:var(--fire-1); --accent-2:var(--fire-2); --accent-soft:var(--fire-soft);
     --radius:16px;
   }
@@ -24,6 +25,7 @@
   body.adhesive{ --accent-1:var(--adhesive-1); --accent-2:var(--adhesive-2); --accent-soft:var(--adhesive-soft); }
   body.profoods{ --accent-1:var(--profoods-1); --accent-2:var(--profoods-2); --accent-soft:var(--profoods-soft); }
   body.healthcare-pharma{ --accent-1:var(--healthcare-1); --accent-2:var(--healthcare-2); --accent-soft:var(--healthcare-soft); }
+  body.automation{ --accent-1:var(--automation-1); --accent-2:var(--automation-2); --accent-soft:var(--automation-soft); }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
@@ -94,6 +96,7 @@
   .tab.adhesive{--t1:var(--adhesive-1);--t2:var(--adhesive-2)}
   .tab.profoods{--t1:var(--profoods-1);--t2:var(--profoods-2)}
   .tab.healthcare-pharma{--t1:var(--healthcare-1);--t2:var(--healthcare-2)}
+  .tab.automation{--t1:var(--automation-1);--t2:var(--automation-2)}
 
   /* ---------- Product demo ---------- */
   .vdemo{display:none;flex-direction:column;align-items:center;text-align:center;gap:14px;margin:0 0 24px;padding:22px;border:1px solid var(--line);border-top:3px solid var(--accent-1);border-radius:16px;background:#fff}
@@ -137,6 +140,7 @@
   .tile.e-adhesive{--accent-1:var(--adhesive-1);--accent-2:var(--adhesive-2);--accent-soft:var(--adhesive-soft)}
   .tile.e-profoods{--accent-1:var(--profoods-1);--accent-2:var(--profoods-2);--accent-soft:var(--profoods-soft)}
   .tile.e-healthcare-pharma{--accent-1:var(--healthcare-1);--accent-2:var(--healthcare-2);--accent-soft:var(--healthcare-soft)}
+  .tile.e-automation{--accent-1:var(--automation-1);--accent-2:var(--automation-2);--accent-soft:var(--automation-soft)}
   .eco-tag{display:inline-block;padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 
   /* ---------- Tiles ---------- */
@@ -254,7 +258,7 @@
     <div>
       <span class="eyebrow">Ecosystem Intelligence Hub</span>
       <h1 id="heroTitle">Security and Safety Industry Analysis</h1>
-      <p id="heroBlurb">One gateway to 736 interactive market reports &mdash; customer landscapes, distributor networks, competitive quadrants and survey insights across the fire safety, drone, adhesives &amp; bonding and processed food and pharmaceutical value chains.</p>
+      <p id="heroBlurb">One gateway to 1036 interactive market reports &mdash; customer landscapes, distributor networks, competitive quadrants and survey insights across the fire safety, drone, adhesives &amp; bonding, processed food, pharmaceutical and industrial automation value chains.</p>
     </div>
     <div class="stats">
       <div class="stat"><b id="sDash">25</b><span>Interactive reports</span></div>
@@ -275,7 +279,7 @@
       </div>
       <label class="search">
         <span data-icon="search"></span>
-        <input id="qAll" type="search" placeholder="Search 700+ markets..." autocomplete="off">
+        <input id="qAll" type="search" placeholder="Search 1000+ markets..." autocomplete="off">
       </label>
     </div>
     <div class="grid" id="gridAll"></div>
@@ -308,6 +312,11 @@
         <span class="ti" data-icon="pill"></span>
         <span><h3>Healthcare &amp; Pharma Industry Analysis</h3><small>CPHI &amp; P-MEC &middot; APIs, formulation, machinery, packaging &amp; compliance</small></span>
         <span class="count" id="cHealthcare">400+</span>
+      </button>
+      <button class="tab automation" role="tab" data-tab="automation" aria-selected="false">
+        <span class="ti" data-icon="factory"></span>
+        <span><h3>Industrial Automation Industry Analysis</h3><small>Dahej Expo &middot; pumps, valves, process equipment &amp; instrumentation</small></span>
+        <span class="count" id="cAutomation">300</span>
       </button>
     </div>
   </div>
@@ -746,6 +755,308 @@ const DATA = {
     ['Sugar Confectionery','global-sugar-confectionery-market--c7305220d590641f476ecd27','cookie'],
     ['Vegetable Ingredients','global-vegetable-ingredients-market--950a09f51d70868017784560','leaf'],
     ['Vitamin Premixes','global-vitamin-premixes-market--9554f8879d2068189aeecd7e','flask']
+  ],
+  automation: [
+    ['Centrifugal Pumps','centrifugal-pumps-market--f33e22a5393266c39e7a3dad','droplet'],
+    ['Sealless Pumps','sealless-pumps-market--cc61fbef7c4b8ecb0141c17e','droplet'],
+    ['Air Operated Double Diaphragm Pumps','air-operated-double-diaphragm-pumps-market--170938c40ec8d79a53b4ebc1','droplet'],
+    ['Metering Pumps','metering-pumps-market--931f9e571d7186f8585c1bcd','droplet'],
+    ['Gear Pumps','gear-pumps-market--636ade8d5c1af307fed620fa','droplet'],
+    ['Screw Pumps','screw-pumps-market--96695a78eb77799b42dac5e3','droplet'],
+    ['Progressive Cavity Pumps','progressive-cavity-pumps-market--59dc144ec882b8b119cefca6','droplet'],
+    ['Peristaltic Pumps','peristaltic-pumps-market--2317032008da953cdd949d6a','droplet'],
+    ['Rotary Lobe Pumps','rotary-lobe-pumps-market--9a461c762febc5fff6ba0dcb','droplet'],
+    ['Barrel Pumps','barrel-pumps-market--5538c6150f18a3e1535548d7','droplet'],
+    ['Submersible Pumps','submersible-pumps-market--4eeebaf164835651fb05a211','droplet'],
+    ['Slurry Pumps','slurry-pumps-market--d655ccdc9ada98c51654d240','droplet'],
+    ['Boiler Feed Pumps','boiler-feed-pumps-market--5ab341356d1416ad11ef3410','droplet'],
+    ['Sanitary Pumps','sanitary-pumps-market--d8037861fd13795ed389fa32','droplet'],
+    ['Thermoplastic Pumps','thermoplastic-pumps-market--f4cea48c0f8a5d46aef318c0','droplet'],
+    ['Fire Fighting Pumps','fire-fighting-pumps-market--786038b60fdd920503ef213d','extinguisher'],
+    ['Pressure Booster Systems','pressure-booster-systems-market--97b72675eb2ba4b2e2e68157','gear'],
+    ['Ball Valves','ball-valves-market--7bba355d949300dcc410acc4','nozzle'],
+    ['Butterfly Valves','butterfly-valves-market--cf76683edf70fc95c58ab808','nozzle'],
+    ['Gate Valves','gate-valves-market--e2d3f32c67569d24cf80f9b7','nozzle'],
+    ['Globe Valves','globe-valves-market--b933ee2ded771e1683d652cc','nozzle'],
+    ['Check Valves','check-valves-market--73bc98a0a1d485a60ff706ee','nozzle'],
+    ['Plug Valves','plug-valves-market--e0e2cf5935a83bd7bc2e0d05','nozzle'],
+    ['Diaphragm Valves','diaphragm-valves-market--0f39e38bbb1dc858f5e706d9','nozzle'],
+    ['Needle Valves','needle-valves-market--56324a0cf08bb7a088a3723c','nozzle'],
+    ['Pinch Valves','pinch-valves-market--50f96d698a5bbe0a5e0657bf','nozzle'],
+    ['Safety Relief Valves','safety-relief-valves-market--461ce52d743fcc3df409c631','nozzle'],
+    ['Pressure Reducing Valves','pressure-reducing-valves-market--2ab4df34b3f814840c177296','nozzle'],
+    ['Control Valves','control-valves-market--97c241215b9686a8ee746870','nozzle'],
+    ['Solenoid Valves','solenoid-valves-market--05f1cf602dc26e166fbaa4ed','nozzle'],
+    ['Cryogenic Valves','cryogenic-valves-market--21829f920803434efdc60d02','nozzle'],
+    ['Fluoropolymer Lined Valves','fluoropolymer-lined-valves-market--cf518aff246005cafa3ae749','nozzle'],
+    ['Instrumentation Valves','instrumentation-valves-market--75e24059c45d1e2d88c280ba','nozzle'],
+    ['Valve Positioners','valve-positioners-market--132d8403090ddf62ba74c3b7','nozzle'],
+    ['Pneumatic Valve Actuators','pneumatic-valve-actuators-market--f6d0c4367d25d4d94cc8d68f','nozzle'],
+    ['Electric Valve Actuators','electric-valve-actuators-market--e786ced0de080320a4724d26','nozzle'],
+    ['Hydraulic Valve Actuators','hydraulic-valve-actuators-market--cd3d09ba83c9a69a2c7fe15e','nozzle'],
+    ['Mechanical Seals','mechanical-seals-market--dab0d87a13326ddb65820245','seal'],
+    ['Dry Gas Seals','dry-gas-seals-market--a89d815da8a217733e1872b0','seal'],
+    ['Seal Support Systems','seal-support-systems-market--cfa73347dec608507f9e03e8','seal'],
+    ['Industrial Gaskets','industrial-gaskets-market--11fb8954d9001b96b45b0e6e','seal'],
+    ['Gland Packing','gland-packing-market--58d86e77644de6553420d702','seal'],
+    ['O Rings','o-rings-market--9fb3ea33f2c50bcbaadcbdbc','seal'],
+    ['Industrial Expansion Joints','industrial-expansion-joints-market--e85205672eb50d566cf15dfe','seal'],
+    ['Rotary Airlock Valves','rotary-airlock-valves-market--10c179b9072ad63e799a5a83','nozzle'],
+    ['Gas Cylinder Valves','gas-cylinder-valves-market--8b83923f1f07c014831aa136','nozzle'],
+    ['Industrial Valve Testing Equipment','industrial-valve-testing-equipment-market--7ad1433868131bd48580c3fb','scan'],
+    ['Chemical Reactors','chemical-reactors-market--d33f4e88b06cb81496d50d0a','flask'],
+    ['Agitated Nutsche Filter Dryers','agitated-nutsche-filter-dryers-market--954f471ef4f1d66de73ed76a','wind'],
+    ['Vacuum Tray Dryers','vacuum-tray-dryers-market--7e75a6ed2ef9a91816b15123','wind'],
+    ['Fluid Bed Dryers','fluid-bed-dryers-market--40200ef1180dbe95f8129fa7','wind'],
+    ['Spray Dryers','spray-dryers-market--3e338b74017f617d0086a1cc','wind'],
+    ['Flash Dryers','flash-dryers-market--68f8c885f5f266d69dba5a8f','wind'],
+    ['Rotary Dryers','rotary-dryers-market--a1b2376e28440c86b3144699','wind'],
+    ['Industrial Mixers','industrial-mixers-market--769b697fb47025c8284f7ec1','gear'],
+    ['Industrial Homogenizers','industrial-homogenizers-market--c622ec4663824fdd393f79bb','gear'],
+    ['Industrial Granulators','industrial-granulators-market--58bba893331a20319d30a01c','gear'],
+    ['Industrial Milling Equipment','industrial-milling-equipment-market--d719e1d9c26dcaa6f7efe8d5','gear'],
+    ['Industrial Screening Equipment','industrial-screening-equipment-market--769434614df9f5c616c14fba','gear'],
+    ['Industrial Centrifuges','industrial-centrifuges-market--706022447ded89102f9c8290','gear'],
+    ['Industrial Crystallizers','industrial-crystallizers-market--48cdb9687fb606477919234a','flask'],
+    ['Industrial Evaporators','industrial-evaporators-market--d3765bab419278a137c73abd','flask'],
+    ['Short Path Distillation Equipment','short-path-distillation-equipment-market--4ed779d841c26e81b6b80450','flask'],
+    ['Industrial Distillation Columns','industrial-distillation-columns-market--b618fe12841905da9a75f371','flask'],
+    ['Industrial Condensers','industrial-condensers-market--e52d4bba01a5811e9920237a','flask'],
+    ['Shell and Tube Heat Exchangers','shell-and-tube-heat-exchangers-market--7b56b96f78ab742784ed7dba','flask'],
+    ['Plate Heat Exchangers','plate-heat-exchangers-market--eb430912944eb88d170c389a','flask'],
+    ['Graphite Heat Exchangers','graphite-heat-exchangers-market--5cb714e34795bc195482c383','flask'],
+    ['Air Cooled Heat Exchangers','air-cooled-heat-exchangers-market--9d4bea386bb3286388e6ee16','flask'],
+    ['Industrial Pressure Vessels','industrial-pressure-vessels-market--38da101d390b7ad4e5ffef17','gear'],
+    ['Chemical Storage Tanks','chemical-storage-tanks-market--9225f0234b0c85491ce99acb','building'],
+    ['Glass Lined Process Equipment','glass-lined-process-equipment-market--5aef6e2e5fbb1b263b4351f6','gear'],
+    ['Borosilicate Glass Process Equipment','borosilicate-glass-process-equipment-market--f2988087f8872c1c671bf48f','gear'],
+    ['Graphite Process Equipment','graphite-process-equipment-market--9807fef0036bc352c074b74e','layers'],
+    ['Fluoropolymer Lined Process Equipment','fluoropolymer-lined-process-equipment-market--0233855f01db64a4f81e2cb3','gear'],
+    ['Industrial Spray Nozzles','industrial-spray-nozzles-market--69de6344b185ad2b6c1ed693','gear'],
+    ['Chemical Dosing Systems','chemical-dosing-systems-market--62072bb949799dca0ffcb9dc','droplet'],
+    ['Modular Chemical Plants','modular-chemical-plants-market--c8f799fad9ccf01b912e5c6e','flask'],
+    ['Solvent Recovery Systems','solvent-recovery-systems-market--91d235ba10f3f703ab8a10bb','flask'],
+    ['Vapor Recovery Systems','vapor-recovery-systems-market--16de95e5624a0a12fdc46ea8','flask'],
+    ['Industrial Reglassing Services','industrial-reglassing-services-market--d467695c14eca14882638f20','flask'],
+    ['Industrial Air Compressors','industrial-air-compressors-market--ea09b52642d81a5ed7bd5a5b','fan'],
+    ['Industrial Blowers','industrial-blowers-market--a00eadd1ed7cb0979d77d3f2','fan'],
+    ['Industrial Vacuum Pumps','industrial-vacuum-pumps-market--f966d697c7ef2f8c0da6bf64','droplet'],
+    ['Compressed Air Dryers','compressed-air-dryers-market--0a8f8a5a2cf2167b7105a10c','wind'],
+    ['Compressed Air Filters','compressed-air-filters-market--4075b5ac78a6173b57311443','layers'],
+    ['Compressed Air Management Systems','compressed-air-management-systems-market--1f2b4958edd53a09f2cd15dc','fan'],
+    ['Industrial Gas Generation Systems','industrial-gas-generation-systems-market--1a172f48e65d0374065a7f37','fan'],
+    ['Hydraulic Power Units','hydraulic-power-units-market--278ac0feaf547171de3162c7','wrench'],
+    ['Hydraulic Cylinders','hydraulic-cylinders-market--712ad117d6f1b97eceec585f','wrench'],
+    ['Hydraulic Pumps','hydraulic-pumps-market--70ee485f1810dd16a0c76112','droplet'],
+    ['Hydraulic Control Valves','hydraulic-control-valves-market--bc262593ec3ffb1bf2f3e55c','nozzle'],
+    ['Hydraulic Hoses','hydraulic-hoses-market--3f6302192d654c5ecf163828','wrench'],
+    ['Pneumatic Cylinders','pneumatic-cylinders-market--f42238372d1562f39edbf5f5','fan'],
+    ['Pneumatic Control Valves','pneumatic-control-valves-market--96ffa9160e58a991ba38507f','nozzle'],
+    ['Pneumatic Air Preparation Units','pneumatic-air-preparation-units-market--cdfb3396d0ec5d320fdad655','fan'],
+    ['Programmable Logic Controllers','programmable-logic-controllers-market--24b8b1240fda866d7369982f','cpu'],
+    ['Distributed Control Systems','distributed-control-systems-market--68b2c864a2ccb44c3122efd1','cpu'],
+    ['SCADA Systems','scada-systems-market--a7a64a23c3bdd9649dc72a2f','cpu'],
+    ['Human Machine Interfaces','human-machine-interfaces-market--8c8ed99a65c686eed8b25ae5','cpu'],
+    ['Industrial Control Panels','industrial-control-panels-market--7417ddab3472fd7560e2febd','cpu'],
+    ['Motor Control Centers','motor-control-centers-market--45711f5ff6b5597abe2ae0d2','cpu'],
+    ['Variable Frequency Drives','variable-frequency-drives-market--fc5f145b0d48d2c27e6ab660','cpu'],
+    ['Industrial Servo Drives','industrial-servo-drives-market--d469c9375d324fe4d2fa6e87','cpu'],
+    ['Industrial Ethernet Switches','industrial-ethernet-switches-market--23426e46ca6fe16e208b307f','wifi'],
+    ['Industrial IoT Gateways','industrial-iot-gateways-market--0415e09beddca52c9caad304','wifi'],
+    ['Remote Terminal Units','remote-terminal-units-market--57bc4e2dec6bec311192e15e','wifi'],
+    ['Industrial Data Acquisition Systems','industrial-data-acquisition-systems-market--bef1fb03fb3f683dd996c93b','wifi'],
+    ['Pressure Transmitters','pressure-transmitters-market--1feffdbd96e588a8555586ab','sensor'],
+    ['Pressure Gauges','pressure-gauges-market--672dd8e74fda1cf3773ef095','gauge'],
+    ['Temperature Transmitters','temperature-transmitters-market--6641d0be46e28441e286f2bd','sensor'],
+    ['Thermocouples','thermocouples-market--8b5a9e60ba3b7849527d606e','sensor'],
+    ['Resistance Temperature Detectors','resistance-temperature-detectors-market--e839000f5b93657e2f6c91fb','sensor'],
+    ['Thermistors','thermistors-market--36072a7cb1b84aea587bf3d2','sensor'],
+    ['Thermowells','thermowells-market--f3e650e1e3f173a927801480','sensor'],
+    ['Temperature Controllers','temperature-controllers-market--cf615398701029d57d94d0cf','gear'],
+    ['Industrial Pyrometers','industrial-pyrometers-market--8dc0b24635d157e4ffb4eb13','sensor'],
+    ['Humidity Sensors','humidity-sensors-market--d6abf22684c7e3469191a7b0','sensor'],
+    ['Industrial Flow Meters','industrial-flow-meters-market--ada2aa679ed4e747df7ec1c7','gauge'],
+    ['Mass Flow Controllers','mass-flow-controllers-market--a395a827e96034a5a43b8e8e','gauge'],
+    ['Level Transmitters','level-transmitters-market--e6b4347768477df4e3add368','sensor'],
+    ['Industrial Load Cells','industrial-load-cells-market--f1c1c16fad3cae5dc6fa86bb','sensor'],
+    ['Industrial pH Sensors','industrial-ph-sensors-market--e8b1aa27695b47811a5b8cdd','flask'],
+    ['Conductivity Sensors','conductivity-sensors-market--3f3a8006b6bb3e66b936dd1c','flask'],
+    ['Dissolved Oxygen Sensors','dissolved-oxygen-sensors-market--95691640c96f6be03c2ad20a','flask'],
+    ['Turbidity Meters','turbidity-meters-market--1be743ffec3b92eff290afa1','flask'],
+    ['Industrial Density Meters','industrial-density-meters-market--f4f1f4bc95cf7b8dbf1c8aa3','flask'],
+    ['Online TOC Analyzers','online-toc-analyzers-market--89173f8adaa9a3905f4d6438','flask'],
+    ['COD Analyzers','cod-analyzers-market--f6ef81a82760bd8614524262','flask'],
+    ['BOD Analyzers','bod-analyzers-market--16e410c65fcd8a5352d79c7a','flask'],
+    ['Industrial Gas Analyzers','industrial-gas-analyzers-market--1026e78bf37500dc627bff24','flask'],
+    ['Fixed Gas Detection Systems','fixed-gas-detection-systems-market--dab7701bbda3a636eeee4de2','shield'],
+    ['Industrial Fire Detection Systems','industrial-fire-detection-systems-market--0dbff08a33b6c6739dd8b753','extinguisher'],
+    ['Industrial Safety Instrumented Systems','industrial-safety-instrumented-systems-market--5fe979637773b9f5735534df','shield'],
+    ['Electrical Test Instruments','electrical-test-instruments-market--9da1beeb5b546d4ade90dc13','scan'],
+    ['Thermal Imaging Cameras','thermal-imaging-cameras-market--2c93e00c28dc61ec4fe725e5','camera'],
+    ['Industrial Condition Monitoring','industrial-condition-monitoring-market--89a0a549a088952aa73f246e','gauge'],
+    ['Non Destructive Testing Equipment','non-destructive-testing-equipment-market--44c588e18de193a17aa37245','scan'],
+    ['Industrial Calibration Services','industrial-calibration-services-market--0aa255ff0f9b9fcfb7b66bb6','scan'],
+    ['Laboratory Analytical Instruments','laboratory-analytical-instruments-market--c53717ac7f4cd6bee6ea73e2','flask'],
+    ['Industrial Instrumentation Fittings','industrial-instrumentation-fittings-market--bf72cfe29cd5410e7db97518','layers'],
+    ['Zero Liquid Discharge Systems','zero-liquid-discharge-systems-market--4cd2861b6d6de92b84f9004e','droplet'],
+    ['Reverse Osmosis Systems','reverse-osmosis-systems-market--eb543aacf19bc2b9892865ff','layers'],
+    ['Ultrafiltration Systems','ultrafiltration-systems-market--0353d15b323047f72f8c9f42','layers'],
+    ['Nanofiltration Membranes','nanofiltration-membranes-market--70ab5afdeb1a178485145987','layers'],
+    ['Reverse Osmosis Membranes','reverse-osmosis-membranes-market--2f862830b916a99fc9609dc9','layers'],
+    ['Ultrafiltration Membranes','ultrafiltration-membranes-market--0aa705e3def5aaba7c854b7b','layers'],
+    ['Membrane Bioreactors','membrane-bioreactors-market--e647a7bb8582f8cae9cd51aa','flask'],
+    ['Demineralization Systems','demineralization-systems-market--b2f66b76340982d5b3fe197e','layers'],
+    ['Water Softening Systems','water-softening-systems-market--62597dc9fa2b05c52c57751e','layers'],
+    ['Industrial Sand Filters','industrial-sand-filters-market--d132d4f6af144754d6ebaa78','layers'],
+    ['Activated Carbon Filters','activated-carbon-filters-market--10541879a184e9cfb9d5587c','layers'],
+    ['Industrial Cartridge Filters','industrial-cartridge-filters-market--259959db1199a9e697862ffd','layers'],
+    ['Filter Cartridges','filter-cartridges-market--ddf51bc2f8cae941632c90dc','layers'],
+    ['Industrial Bag Filters','industrial-bag-filters-market--c10d60cc43375ee18d2c5043','layers'],
+    ['Filter Bags','filter-bags-market--ca6e1945a00199b573d7789c','layers'],
+    ['Filter Presses','filter-presses-market--3e93bc4ae8d184838f16d4e6','layers'],
+    ['Filter Press Plates','filter-press-plates-market--ebf0a7d5a7d30610a360b4cc','layers'],
+    ['Industrial Filter Cloth','industrial-filter-cloth-market--b8e11091d86f2d88b8ed1ed3','layers'],
+    ['Industrial Strainers','industrial-strainers-market--29b149b815faa7ad14c5c9c3','layers'],
+    ['Self Cleaning Filters','self-cleaning-filters-market--79b9ba4d5c79c9c5a9eb0a87','layers'],
+    ['HEPA Filters','hepa-filters-market--2e621c9e76f49029f95aae1d','layers'],
+    ['Dust Collection Systems','dust-collection-systems-market--d556bab06f6e572a64169fde','layers'],
+    ['Cyclone Separators','cyclone-separators-market--b0281edd1ddac532e707739e','layers'],
+    ['Wet Scrubbers','wet-scrubbers-market--c19e12f26a68b6d3a62c75d4','layers'],
+    ['Industrial Fume Extraction Systems','industrial-fume-extraction-systems-market--2e8b6319a4fd7a4222ffacef','droplet'],
+    ['Industrial Odor Control Systems','industrial-odor-control-systems-market--09304ddb9ae1b067f8e72a2d','droplet'],
+    ['Sludge Dewatering Equipment','sludge-dewatering-equipment-market--f4982db699f71fe338b848d7','layers'],
+    ['Water Treatment Chemicals','water-treatment-chemicals-market--1551df3632a9ee794d4e52af','droplet'],
+    ['Industrial Defoamers','industrial-defoamers-market--5f52e360282967f958f8ed1c','droplet'],
+    ['Continuous Emissions Monitoring Systems','continuous-emissions-monitoring-systems-market--6d1329b6b63c1b409ce930e2','gauge'],
+    ['Online Effluent Monitoring Systems','online-effluent-monitoring-systems-market--9c1659522ed336903529570a','gauge'],
+    ['Modular Cleanrooms','modular-cleanrooms-market--afc3bbcd26a86f085bfd3b01','building'],
+    ['Stainless Steel Pipes','stainless-steel-pipes-market--fd40a2461acf056b0dd12d22','layers'],
+    ['Seamless Steel Pipes','seamless-steel-pipes-market--494779a5d2d062c302227604','layers'],
+    ['Welded Steel Pipes','welded-steel-pipes-market--2bbe84a850278b72820b2bc0','layers'],
+    ['Nickel Alloy Pipes','nickel-alloy-pipes-market--01195271483592bb0877ec0b','layers'],
+    ['Titanium Tubes','titanium-tubes-market--28472ed53403ddacf2ee10e5','layers'],
+    ['HDPE Pipes','hdpe-pipes-market--25fdef4811ac9659407fe4c2','layers'],
+    ['PP Pipes','pp-pipes-market--d9420891a80d247dcaa76019','layers'],
+    ['PVDF Pipes','pvdf-pipes-market--b6575da1d3c61e8d769c8d7c','layers'],
+    ['FRP Pipes','frp-pipes-market--13cd0c29e5062878928fb790','layers'],
+    ['Fluoropolymer Lined Pipes','fluoropolymer-lined-pipes-market--a91afa1491e7110c54caed84','layers'],
+    ['Industrial Pipe Fittings','industrial-pipe-fittings-market--e65d1ca66b66a017739a28b9','layers'],
+    ['Industrial Flanges','industrial-flanges-market--910ad05e1625ff2423b4bb3f','layers'],
+    ['Industrial Flexible Hoses','industrial-flexible-hoses-market--6fc3b75ff660d30c37613e95','layers'],
+    ['Dry Break Couplings','dry-break-couplings-market--0a17ba771e76f8077fe37194','layers'],
+    ['Breakaway Couplings','breakaway-couplings-market--49ee16ee6f751b15408b934f','layers'],
+    ['Industrial Fasteners','industrial-fasteners-market--f3cd9c5577eabb6dfff61b1b','layers'],
+    ['Industrial Steel Castings','industrial-steel-castings-market--1169d5fa1f5f16fd56513723','layers'],
+    ['Industrial Forgings','industrial-forgings-market--62ba6472a5e66687715c73d4','layers'],
+    ['Stainless Steel Sheets and Plates','stainless-steel-sheets-and-plates-market--d3af372a28b0c67495a51186','layers'],
+    ['Duplex Stainless Steel','duplex-stainless-steel-market--9ce2c2044a32113c3296ee47','layers'],
+    ['High Nickel Alloys','high-nickel-alloys-market--14d0d54c683a12978b369670','layers'],
+    ['Copper Nickel Alloys','copper-nickel-alloys-market--219a350113300cb0929f5f6a','layers'],
+    ['Industrial Graphite','industrial-graphite-market--5b6c16938a6bde769135b805','layers'],
+    ['Industrial Pipe Supports','industrial-pipe-supports-market--7fc83ec8d6f48a0259320e55','layers'],
+    ['Industrial Pipe Welding Equipment','industrial-pipe-welding-equipment-market--ee79092cff66b94548e57d31','layers'],
+    ['Industrial Protective Coatings','industrial-protective-coatings-market--448682f667d97f63d37b4cc7','spray'],
+    ['Industrial Floor Coatings','industrial-floor-coatings-market--2a9635e95a2ca998c2b4a478','spray'],
+    ['Industrial Adhesives','industrial-adhesives-market--5c87776852299d71594b375e','spray'],
+    ['Industrial Sealants','industrial-sealants-market--1a2eddb90e24ed3d2204af18','seal'],
+    ['PTFE Linings','ptfe-linings-market--71aaad64907283fa7122d431','seal'],
+    ['PFA Linings','pfa-linings-market--5953116406c4af80cb1a9ee6','seal'],
+    ['Rubber Linings','rubber-linings-market--4fb808370785924a6c976994','seal'],
+    ['FRP Gratings','frp-gratings-market--a21137721bbddd10972bef84','box'],
+    ['Pultruded FRP Profiles','pultruded-frp-profiles-market--0a08a452e1ddec33489e3289','box'],
+    ['FRP Cable Trays','frp-cable-trays-market--05ded62d922d720a24a558c0','plug'],
+    ['PTFE Products','ptfe-products-market--a533f0b4c25ab8951b2f6ea6','box'],
+    ['PVDF Products','pvdf-products-market--aab318231017dea2b20e5ade','box'],
+    ['Rotomolded Plastic Products','rotomolded-plastic-products-market--52229b9718ffea615f1be62e','box'],
+    ['Industrial Lubricants','industrial-lubricants-market--7b784f8061023c1cbe24c100','wrench'],
+    ['Industrial Cleaning Chemicals','industrial-cleaning-chemicals-market--1907bd6e3f7c04c9a68f48e8','wrench'],
+    ['Industrial Abrasives','industrial-abrasives-market--43f96ac124cb95242807ecd5','wrench'],
+    ['Industrial Boilers','industrial-boilers-market--6c4d9b147e42104ac55499d4','thermo'],
+    ['Thermic Fluid Heaters','thermic-fluid-heaters-market--df8e7fd04b567d6bebd35ffb','thermo'],
+    ['Industrial Electric Heaters','industrial-electric-heaters-market--5a58757f1373aee8ddd30462','thermo'],
+    ['Industrial Heating Elements','industrial-heating-elements-market--8cd9eebd2a0b6074966579a6','thermo'],
+    ['Steam Traps','steam-traps-market--a0cb0f00facdbc1cf22ef904','nozzle'],
+    ['Steam Distribution Systems','steam-distribution-systems-market--5cfb6f688802ea806c51169e','gear'],
+    ['Condensate Recovery Systems','condensate-recovery-systems-market--b656014d4c7bb15a1075b6ff','gear'],
+    ['Industrial Cooling Towers','industrial-cooling-towers-market--3bd4d81c33cac80ed3fbfc8b','snow'],
+    ['Industrial Axial Fans','industrial-axial-fans-market--c4e8fc33ef6cd4d62340a997','fan'],
+    ['Industrial Ventilation Systems','industrial-ventilation-systems-market--99a58e48e7536f809b9da62f','fan'],
+    ['Industrial Chillers','industrial-chillers-market--a10ebed3d1f88069505976ed','snow'],
+    ['Industrial Air Conditioning','industrial-air-conditioning-market--edf13d4db6730d8961995992','snow'],
+    ['Industrial Dehumidifiers','industrial-dehumidifiers-market--fa9f63bdb2a9447b130daba4','snow'],
+    ['Industrial Thermal Insulation','industrial-thermal-insulation-market--d01c2dfea1e84898b80dbe49','thermo'],
+    ['Industrial Refractories','industrial-refractories-market--0355ce5daba40ade8c51f567','thermo'],
+    ['Cleanroom HVAC Systems','cleanroom-hvac-systems-market--d4c67d4fb0b4ee281742bfcd','building'],
+    ['Industrial Heat Recovery Systems','industrial-heat-recovery-systems-market--f11497ff391cf99437a6b4b7','thermo'],
+    ['Industrial Power Cables','industrial-power-cables-market--ec338793d70ff1ec873e7652','plug'],
+    ['Instrumentation Cables','instrumentation-cables-market--39e80b36c4cc6e5d07788f07','plug'],
+    ['Control Cables','control-cables-market--16e9e5e47d608996c9c5d82a','plug'],
+    ['Cable Glands','cable-glands-market--725e4b3405dafbe637a8370d','plug'],
+    ['Cable Management Systems','cable-management-systems-market--4bce022bfac16c1ae2b12aac','plug'],
+    ['Industrial Earthing Systems','industrial-earthing-systems-market--6a26b0c4ce5cec9c73e8f003','plug'],
+    ['Lightning Protection Systems','lightning-protection-systems-market--6c65aafdbb63de2162cf528a','plug'],
+    ['Industrial Switchgear','industrial-switchgear-market--9bce8d2f9b91056c4a85137d','plug'],
+    ['Industrial Contactors','industrial-contactors-market--76f145580142d29cf833adc3','plug'],
+    ['Industrial Electric Motors','industrial-electric-motors-market--868653f405b19558c5ec35a1','gear'],
+    ['Explosion Proof Electrical Equipment','explosion-proof-electrical-equipment-market--bfbd93b5e1d53995f50476a9','plug'],
+    ['Industrial LED Lighting','industrial-led-lighting-market--56c87271eba58ff70b40605d','sun'],
+    ['High Voltage Transformer Bushings','high-voltage-transformer-bushings-market--af65290cf53c58ec6d4c938f','plug'],
+    ['Industrial Transformers','industrial-transformers-market--0d1678a22f9ba4a22d857537','plug'],
+    ['Industrial Power Monitoring Systems','industrial-power-monitoring-systems-market--ec3200270667c29819328cc5','gauge'],
+    ['Industrial UPS Systems','industrial-ups-systems-market--419995a07b41652960433594','plug'],
+    ['Diesel Generator Sets','diesel-generator-sets-market--de96b6e964f916cf736c0499','plug'],
+    ['Commercial and Industrial Rooftop Solar','commercial-and-industrial-rooftop-solar-market--b25d0e7a72d96863620539b0','sun'],
+    ['Solar Inverters','solar-inverters-market--d7eaa6c171402d92b8068837','sun'],
+    ['Industrial Energy Management Systems','industrial-energy-management-systems-market--9418c0306f78706dc02ddab6','sun'],
+    ['Green Hydrogen Generation Equipment','green-hydrogen-generation-equipment-market--5928a63fe04c78502650af15','fan'],
+    ['Industrial Conveyors','industrial-conveyors-market--ef82d7509556e510c89493c7','truck'],
+    ['Pneumatic Conveying Systems','pneumatic-conveying-systems-market--863a898d0d11bd859f0b33b9','fan'],
+    ['Industrial Cranes','industrial-cranes-market--9e07729469f630ece214b7b1','truck'],
+    ['Industrial Hoists','industrial-hoists-market--f431b445316a7ed10a2846e2','truck'],
+    ['Industrial Lifts','industrial-lifts-market--bf0ba893933f5634d6d8d98d','truck'],
+    ['Industrial Castor Wheels','industrial-castor-wheels-market--e75bd29bea3bcf155ad624f2','truck'],
+    ['Industrial Weighing Systems','industrial-weighing-systems-market--ab11283eb5516fe58e84aa41','gauge'],
+    ['Industrial Filling Machines','industrial-filling-machines-market--7e03e1afb0b6f108ff668dac','truck'],
+    ['Industrial Strapping Systems','industrial-strapping-systems-market--2a7a523b0edb2bec9fd21458','truck'],
+    ['Composite Strapping','composite-strapping-market--c75dc365f5b7f9f61b69bb5b','box'],
+    ['Industrial Plastic Crates','industrial-plastic-crates-market--e90f8e360ff678cbd89514bc','box'],
+    ['Industrial Drums','industrial-drums-market--149a82c7ce3a4b2f2d2d0dee','box'],
+    ['Intermediate Bulk Containers','intermediate-bulk-containers-market--a96a6337d650f02d97984ad1','box'],
+    ['Industrial Storage Racks','industrial-storage-racks-market--5178c7903ccda955fa91ea00','building'],
+    ['Industrial Labels','industrial-labels-market--f6aa38eb506205d6a06c5eb6','truck'],
+    ['Industrial Coding and Marking Equipment','industrial-coding-and-marking-equipment-market--2c7965cc3c797c5eb4be637a','flask'],
+    ['Industrial Fabrication Services','industrial-fabrication-services-market--e0f49dbe4430f417aa7baf98','building'],
+    ['Industrial Engineering Consultancy','industrial-engineering-consultancy-market--51ec56a18f487b8aee969705','building'],
+    ['Industrial EPC Services','industrial-epc-services-market--6c4821fb8fd85373e998500a','building'],
+    ['Industrial Plant Maintenance Services','industrial-plant-maintenance-services-market--d7a30f11af7604ce7b14e517','building'],
+    ['Industrial Equipment Rental','industrial-equipment-rental-market--657541eca9c52c2ed37855e1','building'],
+    ['Industrial Scaffolding Systems','industrial-scaffolding-systems-market--7a001d4d0b18cd6b97f9b13b','building'],
+    ['Industrial Roofing Systems','industrial-roofing-systems-market--1ad974c4f0a9203bfff3b9ee','building'],
+    ['Pre Engineered Buildings','pre-engineered-buildings-market--b169c02c835495706281360b','building'],
+    ['Industrial Security Fencing','industrial-security-fencing-market--feb294d781a27b0a37898798','shield'],
+    ['Industrial Power Tools','industrial-power-tools-market--4f0f6fb79d01ebaf96b3d6d4','wrench'],
+    ['Industrial Cutting Tools','industrial-cutting-tools-market--adfacb061df544c484955c0d','wrench'],
+    ['Industrial Torque Tools','industrial-torque-tools-market--def1ccca07fdfd4b124dbcea','wrench'],
+    ['Industrial Brushes','industrial-brushes-market--0eff2900997f0bb5bdf28937','wrench'],
+    ['Industrial Cleaning Equipment','industrial-cleaning-equipment-market--a1b1a80402f451786fe4cb6f','wrench'],
+    ['Industrial Welding Consumables','industrial-welding-consumables-market--b593588b01ac66839532c512','wrench'],
+    ['Industrial Respiratory Protection','industrial-respiratory-protection-market--f8a094e52458879322c591bf','shield'],
+    ['Industrial Fire Protection Systems','industrial-fire-protection-systems-market--a7ba49677130cee9c5dfecfc','extinguisher'],
+    ['Industrial Fire Safety Services','industrial-fire-safety-services-market--b4477141a0c8aa1b2e8f5ff3','extinguisher'],
+    ['Industrial Recruitment Services','industrial-recruitment-services-market--751572f699dafc9a096cc72d','target'],
+    ['Industrial Training Services','industrial-training-services-market--f85d023986acb85afd3104bc','target'],
+    ['Manufacturing ERP Software','manufacturing-erp-software-market--5f4cde3846e5dcfbaf1afcb8','code'],
+    ['Industrial CRM Software','industrial-crm-software-market--e27833733786e51a243f0b90','code'],
+    ['Manufacturing Execution Systems','manufacturing-execution-systems-market--656d096f673692dee0d423a7','code'],
+    ['Product Lifecycle Management Software','product-lifecycle-management-software-market--d7ed5ad7189de7567582fbf7','code'],
+    ['Industrial Asset Management Software','industrial-asset-management-software-market--913741b0de9fee7638ef6da7','code'],
+    ['Industrial Digital Marketing Services','industrial-digital-marketing-services-market--69e3113a4d087ecd254e3b7c','code'],
+    ['Industrial Video Production Services','industrial-video-production-services-market--596754ca7a09c0e4caefc78c','code'],
+    ['Rugged Industrial Computers','rugged-industrial-computers-market--0d5fb3b040447ee236304c7e','cpu'],
+    ['Industrial Software Development Services','industrial-software-development-services-market--a219ca24aa9f0f540471bc0b','code'],
+    ['Industrial Logistics Services','industrial-logistics-services-market--cdfe9e0f6a23b89020892cb4','truck'],
+    ['Industrial Insurance','industrial-insurance-market--74a45eee44e71aa276d196c8','target'],
+    ['Industrial Technical Inspection Services','industrial-technical-inspection-services-market--6b8bb36655215fa2080fefa0','scan'],
   ],
   'healthcare-pharma': [
     ['Ethylene','ethylene-market--f4183597065de2cfc3ffbb27','flask'],
@@ -1308,6 +1619,13 @@ const VAULT_BLURB = document.getElementById('heroBlurb').textContent;
 // headings never change; only the subject of each sentence does.
 const MOD_HEADS = ['Demand Analysis', 'Distribution Intelligence', 'Customer Intelligence', 'Voice of B2B Customers', 'Supplier Intelligence'];
 const MODULES = {
+  automation: [
+    'Demand/consumption in terms of value and volume for a pump, valve, process equipment, instrument or plant service offering broken down by type, technology, application, end use, and countries',
+    'A global database of more than 400+ distributors, dealers, channel partners and system integrators for a given industrial product offering.',
+    'A complete database of more than 250+ customers \u2014 chemical, pharmaceutical and process plants \u2014 sourcing a particular industrial product worldwide, along with additional procurement intelligence across type, specification, material of construction, along with contact details of key stakeholder',
+    'A survey of B2B buyers \u2014 plant, project and maintenance engineers and procurement heads \u2014 on their procurement and qualifying criteria, product feedback, unmet needs, and anticipated future demand, and planned investments',
+    'A positioning matrix of every equipment manufacturer and industrial supplier across four quadrants based on products or technologies\u2019 credibility and business credibility, along with detailed competitive intelligence around each player.',
+  ],
   fire: [
     'Demand/consumption in terms of value and volume for a security or safety product offering broken down by type, technology, application, end use, and countries',
     'A global database of more than 400+ distributors, systems integrators and channel partners for a given security or safety product offering.',
@@ -1361,11 +1679,12 @@ const META = {
   drone:{title:'Drone Ecosystem Industry Analysis',sub:'34 markets spanning platforms, components, software, services, geospatial analytics and counter-UAS.'},
   adhesive:{title:'Advanced Materials, Adhesives, Bonding, Thermal Management, and Industrial Solutions, & Ecosystem',sub:'120 markets spanning bonding chemistries, tapes and films, polymer foams, sealants, surface preparation and application equipment.'},
   profoods:{title:'Food & Beverage Industry Analysis',sub:'75 markets spanning processed foods, food ingredients and food manufacturing technology.'},
+  automation:{title:'Industrial Automation Industry Analysis',sub:'300 markets spanning pumps and valves, process and thermal equipment, control systems and instrumentation, water and air treatment, piping and materials, power and energy, and plant services.'},
   'healthcare-pharma':{title:'APIs & Specialty Chemicals, Formulation & Finished Dose, Pharmaceutical Manufacturing, Processing, Pharma Machinery, Packaging, and Packaging Machinery, Materials & Drug Delivery, Quality, and Compliance, and Digital/ Automation',sub:'400+ markets spanning APIs and intermediates, finished dose formulation, manufacturing and packaging machinery, drug delivery, quality and compliance, and digital automation.'}
 };
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-const ECOS = ['fire', 'drone', 'adhesive', 'profoods', 'healthcare-pharma'];
+const ECOS = ['fire', 'drone', 'adhesive', 'profoods', 'healthcare-pharma', 'automation'];
 // The healthcare path was asked for with an ampersand; both spellings work.
 const ALIAS = { 'healthcare&pharma': 'healthcare-pharma', 'healthcare': 'healthcare-pharma' };
 const grid = document.getElementById('grid'), q = document.getElementById('q'), empty = document.getElementById('empty');
@@ -1541,6 +1860,7 @@ const ECO_TAG = {
   adhesive: 'Adhesives & Materials',
   profoods: 'Food & Beverage',
   'healthcare-pharma': 'Healthcare & Pharma',
+  automation: 'Industrial Automation',
 };
 const ALL = ECOS.flatMap(e => DATA[e].map(([name, slug, icon]) => ({ name, slug, icon, eco: e, hay: name.toLowerCase() })));
 const MAX_HITS = 60;
@@ -1586,9 +1906,9 @@ if (ECOS.includes(eco)) {
 } else {
   document.body.classList.add('chooser');
   document.getElementById('heroTitle').textContent = "Coherent's Insight Vault";
-  document.getElementById('heroBlurb').textContent = document.getElementById('heroBlurb').textContent.replace('736 interactive', '700+ interactive');
-  document.getElementById('sDash').textContent = '700+';
-  document.getElementById('sEco').textContent = '5';
+  document.getElementById('heroBlurb').textContent = document.getElementById('heroBlurb').textContent.replace('1036 interactive', '1000+ interactive');
+  document.getElementById('sDash').textContent = '1000+';
+  document.getElementById('sEco').textContent = '6';
   document.getElementById('sCust').textContent = '60,000+';
   document.getElementById('sDist').textContent = '80,000+';
   document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', 'false'));
